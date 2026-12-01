@@ -1,4 +1,4 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![windows_subsystem = "windows"]
 
 mod audio;
 mod ui;
@@ -12,7 +12,7 @@ fn main() -> eframe::Result<()> {
         persist_window: false,
         viewport: egui::ViewportBuilder::default()
             .with_title("CleanLoop")
-            .with_inner_size([348.0, 156.0])
+            .with_inner_size([364.0, 178.0])
             .with_resizable(false)
             .with_decorations(false)
             .with_transparent(true)

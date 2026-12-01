@@ -77,10 +77,15 @@ pub fn recordings_dir() -> PathBuf {
 }
 
 /// Enumerate active Windows render endpoints, prioritizing FxSound (clean pre-FX virtual output).
+/// Runs on a dedicated thread so COM MTA initialization never conflicts with winit's STA UI thread.
 pub fn list_render_devices() -> Result<Vec<AudioDeviceInfo>, String> {
-    initialize_mta()
-        .ok()
-        .map_err(|e| format!("COM init failed: {e}"))?;
+    thread::spawn(|| list_render_devices_mta())
+        .join()
+        .map_err(|_| "Device enumeration thread panicked".to_string())?
+}
+
+fn list_render_devices_mta() -> Result<Vec<AudioDeviceInfo>, String> {
+    let _ = initialize_mta();
 
     let enumerator = DeviceEnumerator::new().map_err(|e| format!("DeviceEnumerator: {e}"))?;
     let default_id = enumerator
