@@ -1,0 +1,19 @@
+[package]
+name = "cleanloop"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight Windows WASAPI loopback to lossless FLAC recorder"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+wasapi = "0.27"
+rusty_flac = "0.5"
+chrono = "0.4"
+dirs = "6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
